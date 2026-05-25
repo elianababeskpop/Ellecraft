@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElleCraft 💗</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#fff7fa;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 20px;
+background:white;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#ff6fa5;
+}
+
+.profile-btn{
+background:#ff6fa5;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:12px;
+cursor:pointer;
+}
+
+/* AUTH */
+
+.auth{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:5000;
+}
+
+.input{
+width:100%;
+max-width:320px;
+padding:12px;
+margin-top:10px;
+border-radius:12px;
+border:1px solid #ddd;
+}
+
+.btn{
+width:100%;
+max-width:320px;
+padding:12px;
+margin-top:12px;
+border:none;
+border-radius:12px;
+background:#ff6fa5;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* HOME */
+
+#home{
+display:none;
+padding:20px;
+}
+
+.section-title{
+font-size:32px;
+font-weight:bold;
+color:#ff6fa5;
+margin-bottom:5px;
+}
+
+.subtitle{
+color:gray;
+margin-bottom:25px;
+}
+
+/* POSTS */
+
+.post{
+background:white;
+border-radius:25px;
+overflow:hidden;
+margin-bottom:25px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.post img{
+width:100%;
+height:350px;
+object-fit:cover;
+display:block;
+}
+
+.post-content{
+padding:15px;
+}
+
+.creator{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+color:#ff6fa5;
+margin-bottom:10px;
+}
+
+.creator img{
+width:40px;
+height:40px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.price{
+color:#ff6fa5;
+font-size:18px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.actions{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.action-btn{
+flex:1;
+padding:10px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+}
+
+.like-btn{
+background:#ffe0ec;
+}
+
+.download-btn{
+background:#e0ffe5;
+}
+
+.buy-btn{
+background:#ff6fa5;
+color:white;
+}
+
+/* COMMENTS */
+
+.comment-input{
+width:100%;
+padding:10px;
+margin-top:15px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.comment{
+background:#f5f5f5;
+padding:8px;
+border-radius:10px;
+margin-top:8px;
+}
+
+/* ADD BUTTON */
+
+.add-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:70px;
+height:70px;
+border-radius:50%;
+border:none;
+background:#ff6fa5;
+color:white;
+font-size:35px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+z-index:2000;
+}
+
+/* EDITOR */
+
+.editor{
+position:fixed;
+top:0;
+right:-100%;
+width:100%;
+height:100%;
+background:#fff7fa;
+padding:20px;
+transition:0.4s;
+overflow-y:auto;
+z-index:3000;
+}
+
+.editor.active{
+right:0;
+}
+
+.preview{
+width:100%;
+max-width:320px;
+height:500px;
+background:#eee;
+border-radius:25px;
+overflow:hidden;
+margin-top:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.preview img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* PROFILE */
+
+.profile-page{
+position:fixed;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:white;
+padding:20px;
+overflow-y:auto;
+transition:0.4s;
+z-index:4000;
+}
+
+.profile-page.active{
+left:0;
+}
+
+.back-btn{
+background:#ddd;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+margin-bottom:20px;
+}
+
+.profile-header{
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+margin-bottom:30px;
+}
+
+.profile-pic{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+.edit-profile-btn{
+background:#ff6fa5;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:12px;
+cursor:pointer;
+margin-top:15px;
+}
+
+/* EDIT PROFILE */
+
+.edit-profile-page{
+position:fixed;
+top:0;
+right:-100%;
+width:100%;
+height:100%;
+background:white;
+padding:20px;
+overflow-y:auto;
+transition:0.4s;
+z-index:5000;
+}
+
+.edit-profile-page.active{
+right:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+ElleCraft 💗
+</div>
+
+<button class="profile-btn" onclick="openProfile()">
+Profile 👤
+</button>
+
+</header>
+
+<!-- AUTH -->
+
+<div class="auth" id="auth">
+
+<h2 style="color:#ff6fa5;">Create Account 💗</h2>
+
+<input id="name" class="input" placeholder="Name">
+<input id="email" class="input" placeholder="Email">
+<input id="phone" class="input" placeholder="Phone">
+
+<button class="btn" onclick="login()">
+Continue
+</button>
+
+</div>
+
+<!-- HOME -->
+
+<div id="home">
+
+<h1 class="section-title">
+ElleCraft Wallpapers 💗
+</h1>
+
+<p class="subtitle">
+Aesthetic wallpapers made by creators
+</p>
+
+<div id="posts"></div>
+
+</div>
+
+<!-- ADD BUTTON -->
+
+<button class="add-btn" onclick="openEditor()">
++
+</button>
+
+<!-- EDITOR -->
+
+<div class="editor" id="editor">
+
+<button class="back-btn" onclick="closeEditor()">
+⬅ Back
+</button>
+
+<h2 style="color:#ff6fa5;">
+Create Wallpaper 💗
+</h2>
+
+<input id="wallpaperTitle" class="input" placeholder="Wallpaper Name">
+
+<input id="wallpaperPrice" class="input" placeholder="Price in Kwacha">
+
+<input type="file" id="wallpaperImage" class="input">
+
+<div class="preview" id="preview">
+Preview
+</div>
+
+<button class="btn" onclick="publishWallpaper()">
+Publish Wallpaper
+</button>
+
+</div>
+
+<!-- PROFILE -->
+
+<div class="profile-page" id="profilePage">
+
+<button class="back-btn" onclick="closeProfile()">
+⬅ Back
+</button>
+
+<div class="profile-header">
+
+<img id="profilePictureDisplay"
+class="profile-pic"
+src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+
+<h2 id="profileName">User</h2>
+
+<p id="profileEmail"></p>
+
+<p id="profilePhone"></p>
+
+<button class="edit-profile-btn"
+onclick="openEditProfile()">
+Edit Profile ✏️
+</button>
+
+</div>
+
+<div id="myWallpapers"></div>
+
+</div>
+
+<!-- EDIT PROFILE -->
+
+<div class="edit-profile-page" id="editProfilePage">
+
+<button class="back-btn" onclick="closeEditProfile()">
+⬅ Back
+</button>
+
+<h2 style="color:#ff6fa5;">
+Edit Profile ✏️
+</h2>
+
+<input type="file" id="profilePicInput" class="input">
+
+<input id="editName" class="input" placeholder="Name">
+
+<input id="editEmail" class="input" placeholder="Email">
+
+<input id="editPhone" class="input" placeholder="Phone">
+
+<button class="btn" onclick="saveProfile()">
+Save Profile 💗
+</button>
+
+</div>
+
+<script>
+
+let currentImage = "";
+let currentProfilePic = "";
+
+let user = JSON.parse(localStorage.getItem("user")) || null;
+let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+/* START */
+
+window.onload = function(){
+
+if(user){
+showHome();
+updateProfile();
+}
+
+renderPosts();
+
+}
+
+/* LOGIN */
+
+function login(){
+
+user = {
+name:name.value,
+email:email.value,
+phone:phone.value,
+profilePic:"https://cdn-icons-png.flaticon.com/512/149/149071.png"
+};
+
+localStorage.setItem("user", JSON.stringify(user));
+
+showHome();
+updateProfile();
+
+}
+
+/* HOME */
+
+function showHome(){
+
+auth.style.display = "none";
+home.style.display = "block";
+
+}
+
+/* WALLPAPER IMAGE */
+
+wallpaperImage.addEventListener("change", function(e){
+
+const file = e.target.files[0];
+
+if(!file) return;
+
+const reader = new FileReader();
+
+reader.onload = function(event){
+
+currentImage = event.target.result;
+
+preview.innerHTML = `
+<img src="${currentImage}">
+`;
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+/* PROFILE PIC */
+
+profilePicInput.addEventListener("change", function(e){
+
+const file = e.target.files[0];
+
+if(!file) return;
+
+const reader = new FileReader();
+
+reader.onload = function(event){
+
+currentProfilePic = event.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+/* PUBLISH */
+
+function publishWallpaper(){
+
+if(currentImage === ""){
+alert("Upload an image 💗");
+return;
+}
+
+let newPost = {
+
+title:wallpaperTitle.value,
+price:wallpaperPrice.value,
+image:currentImage,
+creator:user.name,
+creatorPic:user.profilePic,
+likes:0,
+comments:[]
+
+};
+
+posts.unshift(newPost);
+
+localStorage.setItem("posts", JSON.stringify(posts));
+
+renderPosts();
+renderMyWallpapers();
+
+editor.classList.remove("active");
+
+preview.innerHTML = "Preview";
+
+wallpaperTitle.value = "";
+wallpaperPrice.value = "";
+wallpaperImage.value = "";
+
+currentImage = "";
+
+}
+
+/* RENDER POSTS */
+
+function renderPosts(){
+
+posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+postsContainer = document.getElementById("posts");
+
+postsContainer.innerHTML = "";
+
+posts.forEach((post,index)=>{
+
+let commentsHTML = "";
+
+post.comments.forEach(comment=>{
+
+commentsHTML += `
+<div class="comment">${comment}</div>
+`;
+
+});
+
+postsContainer.innerHTML += `
+
+<div class="post">
+
+<img src="${post.image}">
+
+<div class="post-content">
+
+<div class="creator">
+
+<img src="${post.creatorPic}">
+
+<span>${post.creator}</span>
+
+</div>
+
+<h3>${post.title}</h3>
+
+<div class="price">
+K${post.price}
+</div>
+
+<div class="actions">
+
+<button class="action-btn like-btn"
+onclick="likePost(${index})">
+❤️ ${post.likes}
+</button>
+
+<button class="action-btn download-btn"
+onclick="downloadWallpaper('${post.image}')">
+⬇
+</button>
+
+<button class="action-btn buy-btn"
+onclick="buyWallpaper(${index})">
+Buy
+</button>
+
+</div>
+
+<input
+class="comment-input"
+placeholder="Write comment..."
+onkeydown="addComment(event, ${index}, this)"
+>
+
+${commentsHTML}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* BUY */
+
+function buyWallpaper(index){
+
+let post = posts[index];
+
+let confirmBuy = confirm(
+`Buy "${post.title}" for K${post.price}?`
+);
+
+if(!confirmBuy) return;
+
+alert("Payment successful 💗");
+
+downloadWallpaper(post.image);
+
+}
+
+/* LIKE */
+
+function likePost(index){
+
+posts[index].likes++;
+
+localStorage.setItem("posts", JSON.stringify(posts));
+
+renderPosts();
+
+}
+
+/* COMMENT */
+
+function addComment(event,index,input){
+
+if(event.key === "Enter"){
+
+posts[index].comments.push(input.value);
+
+localStorage.setItem("posts", JSON.stringify(posts));
+
+input.value = "";
+
+renderPosts();
+
+}
+
+}
+
+/* DOWNLOAD */
+
+function downloadWallpaper(image){
+
+let a = document.createElement("a");
+
+a.href = image;
+
+a.download = "ellecraft-wallpaper.jpg";
+
+a.click();
+
+}
+
+/* EDITOR */
+
+function openEditor(){
+editor.classList.add("active");
+}
+
+function closeEditor(){
+editor.classList.remove("active");
+}
+
+/* PROFILE */
+
+function openProfile(){
+
+profilePage.classList.add("active");
+
+updateProfile();
+
+renderMyWallpapers();
+
+}
+
+function closeProfile(){
+profilePage.classList.remove("active");
+}
+
+/* UPDATE PROFILE */
+
+function updateProfile(){
+
+profilePictureDisplay.src = user.profilePic;
+
+profileName.innerText = user.name;
+
+profileEmail.innerText = user.email;
+
+profilePhone.innerText = user.phone;
+
+}
+
+/* EDIT PROFILE */
+
+function openEditProfile(){
+
+editProfilePage.classList.add("active");
+
+editName.value = user.name;
+editEmail.value = user.email;
+editPhone.value = user.phone;
+
+}
+
+function closeEditProfile(){
+editProfilePage.classList.remove("active");
+}
+
+/* SAVE PROFILE */
+
+function saveProfile(){
+
+let oldName = user.name;
+
+user.name = editName.value;
+user.email = editEmail.value;
+user.phone = editPhone.value;
+
+if(currentProfilePic !== ""){
+user.profilePic = currentProfilePic;
+}
+
+posts.forEach(post=>{
+
+if(post.creator === oldName){
+
+post.creator = user.name;
+post.creatorPic = user.profilePic;
+
+}
+
+});
+
+localStorage.setItem("user", JSON.stringify(user));
+localStorage.setItem("posts", JSON.stringify(posts));
+
+updateProfile();
+renderPosts();
+renderMyWallpapers();
+
+closeEditProfile();
+
+}
+
+/* MY WALLPAPERS */
+
+function renderMyWallpapers(){
+
+myWallpapers.innerHTML = "";
+
+posts
+.filter(post => post.creator === user.name)
+.forEach(post=>{
+
+myWallpapers.innerHTML += `
+
+<div class="post">
+
+<img src="${post.image}">
+
+<div class="post-content">
+
+<h3>${post.title}</h3>
+
+<div class="price">
+K${post.price}
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
